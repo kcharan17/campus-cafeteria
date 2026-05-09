@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Campus Cafeteria — Design System
+   Teal top bar (with black text), orange & yellow brand,
+   red for payment/schedule/cancel, blue for coupons.
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 40% 98%;
+    --foreground: 24 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 20% 10%;
+
+    /* Brand: Orange */
+    --primary: 22 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Brand: Yellow */
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 24 30% 10%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 24 10% 40%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 24 30% 10%;
+
+    /* Red — payment / schedule / cancel */
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --action-red: 0 78% 52%;
+    --action-red-foreground: 0 0% 100%;
+
+    /* Blue — coupons */
+    --coupon: 215 90% 50%;
+    --coupon-foreground: 0 0% 100%;
+
+    /* Teal — header bar */
+    --teal: 174 72% 38%;
+    --teal-foreground: 24 30% 8%;
+
+    /* Crowd indicator */
+    --crowd-low: 142 70% 42%;
+    --crowd-med: 38 95% 50%;
+    --crowd-high: 0 78% 52%;
+
+    --border: 24 15% 88%;
+    --input: 24 15% 88%;
+    --ring: 22 95% 53%;
+
+    --radius: 0.85rem;
+
+    --shadow-card: 0 4px 14px -4px hsl(24 30% 15% / 0.08), 0 2px 4px -1px hsl(24 30% 15% / 0.04);
+    --shadow-pop: 0 10px 30px -10px hsl(22 95% 53% / 0.35);
+    --gradient-warm: linear-gradient(135deg, hsl(22 95% 53%), hsl(45 100% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(24 20% 10%), hsl(24 20% 18%));
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 24 20% 8%;
+    --foreground: 40 40% 96%;
+    --card: 24 20% 12%;
+    --card-foreground: 40 40% 96%;
+    --popover: 24 20% 12%;
+    --popover-foreground: 40 40% 96%;
+    --primary: 22 95% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 24 30% 10%;
+    --muted: 24 15% 18%;
+    --muted-foreground: 40 20% 70%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 24 30% 10%;
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 15% 22%;
+    --input: 24 15% 22%;
+    --ring: 22 95% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  h1,h2,h3,h4 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em; }
+}
+
+@layer utilities {
+  .text-teal { color: hsl(var(--teal-foreground)); }
+  .bg-teal { background-color: hsl(var(--teal)); }
+  .bg-coupon { background-color: hsl(var(--coupon)); }
+  .text-coupon { color: hsl(var(--coupon)); }
+  .bg-action-red { background-color: hsl(var(--action-red)); }
+  .text-action-red { color: hsl(var(--action-red)); }
+  .gradient-warm { background: var(--gradient-warm); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-pop { box-shadow: var(--shadow-pop); }
+  .grayscale-soft { filter: grayscale(1) opacity(0.55); }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
